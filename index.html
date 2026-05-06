@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học tập Sinh học - THPT Minh Thuận</title>
+    <style>
+        /* =========================================
+           CÀI ĐẶT GIAO DIỆN CHUNG (CSS)
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f9f4; /* Nền xanh lá cực nhạt */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Thanh điều hướng (Navbar) --- */
+        nav {
+            background-color: #2e7d32; /* Xanh lá cây đậm mang phong cách tự nhiên */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- Nội dung chính --- */
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .quiz-section {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            border-top: 5px solid #1976d2; /* Nhấn nhá thêm màu xanh dương */
+        }
+
+        .section-title {
+            color: #1976d2;
+            font-size: 22px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #bbdefb;
+        }
+
+        /* --- Khung câu hỏi --- */
+        .question-box {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .answer-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-area label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* --- Ô nhập liệu (Input Number) --- */
+        input[type="number"] {
+            width: 120px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Ẩn mũi tên tăng giảm mặc định của trình duyệt */
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        input[type="number"]:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Lớp CSS khi trả lời ĐÚNG */
+        .correct {
+            border-color: #4caf50 !important;
+            background-color: #e8f5e9 !important;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* Lớp CSS khi trả lời SAI */
+        .incorrect {
+            border-color: #f44336 !important;
+            background-color: #ffebee !important;
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        /* --- Nút nộp bài --- */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #2e7d32;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Chân trang --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* --- Giao diện cho điện thoại (Responsive) --- */
+        @media (max-width: 600px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .question-box {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">🌿 Sinh Học THPT</a>
+            <ul class="nav-links">
+                <li><a href="#">Sinh học 10</a></li>
+                <li><a href="#">Sinh học 11</a></li>
+                <li><a href="#">Sinh học 12</a></li>
+                <li><a href="#">Ôn Thi Tốt Nghiệp</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main>
+        <div class="quiz-section">
+            <h2 class="section-title">Phần III. Trắc nghiệm câu trả lời ngắn</h2>
+            
+            <!-- Câu hỏi 1 -->
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Câu 1:</strong> Đậu Hà Lan có 2n = 14. Tế bào sinh dưỡng đang ở kì sau nguyên phân có bao nhiêu NST đơn?
+                </div>
+                <div class="answer-area">
+                    <label for="q1">Đáp án:</label>
+                    <input type="number" id="q1" placeholder="Nhập 1 số">
+                </div>
+            </div>
+
+            <!-- Câu hỏi 2 -->
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Câu 2:</strong> Từ 1 tế bào sinh tinh (2n) qua giảm phân bình thường tạo ra tối đa bao nhiêu tinh trùng?
+                </div>
+                <div class="answer-area">
+                    <label for="q2">Đáp án:</label>
+                    <input type="number" id="q2" placeholder="Nhập 1 số">
+                </div>
+            </div>
+
+            <!-- Câu hỏi 3 -->
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Câu 3:</strong> Vi khuẩn có g = 30 phút. Sau 2 giờ, từ 1 tế bào ban đầu sẽ có bao nhiêu tế bào?
+                </div>
+                <div class="answer-area">
+                    <label for="q3">Đáp án:</label>
+                    <input type="number" id="q3" placeholder="Nhập 1 số">
+                </div>
+            </div>
+
+            <!-- Nút kiểm tra -->
+            <button class="submit-btn" onclick="kiemTraKetQua()">Nộp bài / Kiểm tra</button>
+        </div>
+    </main>
+
+    <!-- CHÂN TRANG -->
+    <footer>
+        <p>&copy; 2026 Bản quyền thuộc về Cô Trần Thị Xuyên - THPT Minh Thuận.</p>
+        <p>Hệ thống tự động chấm điểm theo định dạng câu hỏi trả lời ngắn.</p>
+    </footer>
+
+    <!-- =========================================
+         KỊCH BẢN CHẤM ĐIỂM TỰ ĐỘNG (JAVASCRIPT)
+         ========================================= -->
+    <script>
+        // Khai báo thư viện đáp án chuẩn
+        // Để thêm câu hỏi mới, cô chỉ cần thêm ID câu hỏi và đáp án vào danh sách này
+        const dapAnChuan = {
+            "q1": 28,
+            "q2": 4,
+            "q3": 16
+        };
+
+        // Hàm được gọi khi học sinh bấm nút "Nộp bài / Kiểm tra"
+        function kiemTraKetQua() {
+            // Duyệt qua từng câu hỏi trong bộ đáp án
+            for (let idCauHoi in dapAnChuan) {
+                let oNhapLieu = document.getElementById(idCauHoi);
+                
+                // Lấy giá trị học sinh nhập vào và chuyển thành số nguyên
+                let ketQuaHocSinh = parseInt(oNhapLieu.value.trim());
+                let ketQuaDung = dapAnChuan[idCauHoi];
+
+                // Đặt lại định dạng (Xóa viền xanh/đỏ cũ nếu có)
+                oNhapLieu.classList.remove("correct", "incorrect");
+
+                // Kiểm tra xem học sinh có nhập số hay không
+                if (!isNaN(ketQuaHocSinh)) {
+                    // Nếu đáp án khớp với kết quả đúng
+                    if (ketQuaHocSinh === ketQuaDung) {
+                        oNhapLieu.classList.add("correct"); // Tô viền xanh lá
+                    } else {
+                        oNhapLieu.classList.add("incorrect"); // Tô viền đỏ
+                    }
+                } else {
+                    // Nếu học sinh để trống, tự động báo sai (tô viền đỏ)
+                    oNhapLieu.classList.add("incorrect");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
